@@ -1,0 +1,8 @@
+{
+  "<OFFICIAL_PROJECT_ID>": {
+    "engine": "shared-memory-v1",
+    "path": "<ABSOLUTE_WORKSPACE>",
+    "runtime": "<ABSOLUTE_PACKAGE_COMMON_DIR>",
+    "memory": "<ABSOLUTE_DATA_HOME>"
+  }
+}

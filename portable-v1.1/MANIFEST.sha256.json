@@ -1,0 +1,106 @@
+{
+  "files": [
+    {
+      "path": "build_release.py",
+      "sha256": "a4858fa8394890cbbafef7cf707dbe7f7e044071492f860c7186167e989db642",
+      "size": 2991
+    },
+    {
+      "path": "common/adapter_common.py",
+      "sha256": "0b84b34066971f77871e493077c7927b41b015b893cab5cc563bb89ffa9b62d9",
+      "size": 14860
+    },
+    {
+      "path": "common/bionic_adapter.py",
+      "sha256": "41bc8cfdb4062ee0d5d4c861b786ee27475149cd75d31daf0d67ba3bd6d05d9d",
+      "size": 289
+    },
+    {
+      "path": "common/code-status-exit-contract.json",
+      "sha256": "cd05f34a2f11ca7b034c6053f8ed433dd0f65a779b970afb5943ab6401d5d35c",
+      "size": 4932
+    },
+    {
+      "path": "common/codex_adapter.py",
+      "sha256": "8b2921cdb9a0c6b6b1c9df9d79184bfdb53fd3795ce60471ef82063883ef1d9b",
+      "size": 9348
+    },
+    {
+      "path": "common/codex_host.py",
+      "sha256": "c12c0d9ae94a67eaff37c6e0b230f7d72e9471cdd751bb151dd4e64429cfcfdd",
+      "size": 7172
+    },
+    {
+      "path": "common/memory_core.py",
+      "sha256": "1ce720c64ef4e69b7d882cdd007dfbce43d54d7dcf3a7aee4939aced2c9875dd",
+      "size": 95736
+    },
+    {
+      "path": "common/schema.sql",
+      "sha256": "dc1dd917ce1514eb279b4dcb7240f58b8d0027ff79e967bf6499bccb81bc3bbe",
+      "size": 4634
+    },
+    {
+      "path": "common/test_adapter_recovery.py",
+      "sha256": "88807ccfe45ff9e0525bae44bdd442d91217fd5d83593a9ec43b9ce0c0c3c1a9",
+      "size": 10283
+    },
+    {
+      "path": "common/test_codex_host.py",
+      "sha256": "52058a6d63d7bfd7a4ea32f170bb39dedb9bb593834c6ceb08f5f422cbe1c34a",
+      "size": 9347
+    },
+    {
+      "path": "common/test_core.py",
+      "sha256": "258e2c85499f498ddbf8603f159361705e69f8722ab3242f08f768b114ed9e02",
+      "size": 81463
+    },
+    {
+      "path": "common/test_v11_placement.py",
+      "sha256": "5bac6450f0089c0ea43135555081610bd894bf0590f0b3483957bba14881e7d3",
+      "size": 9961
+    },
+    {
+      "path": "examples/project-route.json",
+      "sha256": "a82c154af5fb642f3c0fe4efb2c61904669be16dc7ee8a222ced8f9e769eea76",
+      "size": 192
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "17baeb5a08025409b7e2365a6180a64597d1c042b63ee5fd88e30e892e2379f6",
+      "size": 1066
+    },
+    {
+      "path": "README.md",
+      "sha256": "09f515a29dd98957af6d6cd327a2de830469fcbbb46d3d99840874224ab8cecc",
+      "size": 2875
+    },
+    {
+      "path": "skill/deployment.example.json",
+      "sha256": "23f2a784413d8acc62ff7ffe812371b539f29637677b66bf70f05a25d061ff9d",
+      "size": 64
+    },
+    {
+      "path": "skill/references/operations.md",
+      "sha256": "52ec72ac4e5f4c21e98487df3a73a604d5f4923155cbdd05df7dd8346ad653d8",
+      "size": 3444
+    },
+    {
+      "path": "skill/references/periodic-review.md",
+      "sha256": "f528eadce0f1669bd4f5b3264e2611194c37f5e8829fe77555f48497a736dea7",
+      "size": 2018
+    },
+    {
+      "path": "skill/scripts/run_memory.py",
+      "sha256": "5532c86aa82ad34dccf92b7df96602c0e8760d0dd28a34001656c9a590a210bf",
+      "size": 2721
+    },
+    {
+      "path": "skill/SKILL.md",
+      "sha256": "1ce04e9d4b5c2bf0c96b5af295b46f423f17b312f4bcf6a3cdac6729537d43e7",
+      "size": 7484
+    }
+  ],
+  "runtime": "1.1-codex-r2",
+  "version": "1.1.0"
+}
