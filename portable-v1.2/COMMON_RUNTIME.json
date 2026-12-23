@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "api_version": 1,
+  "shared_runtime": "1.2-r1",
+  "supported_schema_versions": [
+    3,
+    4
+  ],
+  "new_store_schema_version": 4,
+  "files": [
+    {
+      "path": "common/memory_core.py",
+      "size_bytes": 108851,
+      "sha256": "4e31895d1ff315a09ccafe34d52dabda9761b5be9866c0e29c7d9edf3e502ad7"
+    },
+    {
+      "path": "common/schema.sql",
+      "size_bytes": 4634,
+      "sha256": "e05124e421a79d89e4c9b90be72d2388ad46b3d322660237b2ee4415fcc6aa9e"
+    },
+    {
+      "path": "common/code-status-exit-contract.json",
+      "size_bytes": 4932,
+      "sha256": "cd05f34a2f11ca7b034c6053f8ed433dd0f65a779b970afb5943ab6401d5d35c"
+    },
+    {
+      "path": "common/adapter_common.py",
+      "size_bytes": 16503,
+      "sha256": "f514e21610e377572191cd7c68b0105d0a3f7212a925165a69983eabefde35c7"
+    },
+    {
+      "path": "common/codex_adapter.py",
+      "size_bytes": 15939,
+      "sha256": "d56f9a8ecaa5a9110aac2d539df3fe1defb2f01f1fb49002fd2e1bc7b0460585"
+    },
+    {
+      "path": "common/bionic_adapter.py",
+      "size_bytes": 289,
+      "sha256": "41bc8cfdb4062ee0d5d4c861b786ee27475149cd75d31daf0d67ba3bd6d05d9d"
+    },
+    {
+      "path": "common/unsloth_adapter.py",
+      "size_bytes": 282,
+      "sha256": "4afa8a5ab406c4ac3a83e28b3344f1c76d2b51c6da6a57d9f6299ef5a23e2312"
+    }
+  ]
+}

@@ -10,17 +10,17 @@ Chats in the registered project share those records. Each chat keeps its own dev
 
 ### Download and set up
 
-Download **codex-auxiliary-memory-v1.1.0.zip** and **SHA256SUMS.txt** from the [v1.1.0 release](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/releases/tag/v1.1.0). Use the release ZIP for installation. Check its SHA-256 and extract it to a new directory, then verify the extracted files from that directory:
+Download **codex-auxiliary-memory-v1.2.0.zip** and **SHA256SUMS.txt** from the [v1.2.0 release](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/releases/tag/v1.2.0). Use the release ZIP for installation. Check its SHA-256 and extract it to a new directory, then verify the extracted files from that directory:
 
 ```text
 python -B -X utf8 build_release.py --verify
 ```
 
-The package uses Python 3.11 or newer and the standard library. Codex needs to provide current project and chat information for the Skill to verify the intended scope.
+The minimum requirement is Python 3.11 and the standard library; the shared R1 runtime was tested on Python 3.12 and 3.14. Codex needs to provide current project and chat information for the Skill to verify the intended scope.
 
 1. Install the supplied `codex-shared-memory` Skill. Keep the `common/` runtime directory at a stable path and set that path in the Skill's deployment configuration.
-2. Register the intended project using its official ID, actual workspace path, runtime path, and chosen storage location. Keep any existing project registrations. [Installation guide](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/portable-v1.1/README.md#codex-integration)
-3. Ask Codex to verify the project scope, check store status, and read the required policies. Confirm host operation in a real chat in the registered project. [Operation reference](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/portable-v1.1/skill/references/operations.md)
+2. Register the intended project using its official ID, actual workspace path, runtime path, and chosen storage location. Keep any existing project registrations. [Installation guide](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/portable-v1.2/README.md#codex-integration)
+3. Ask Codex to verify the project scope, check store status, and read the required policies. Confirm host operation in a real chat in the registered project. [Operation reference](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/portable-v1.2/skill/references/operations.md)
 
 > Read the README in the release ZIP. Verify the package and set up auxiliary memory for this project. Use the current Codex project identity and preserve existing memory. Report the store status and whether you read its required policies in this chat.
 
@@ -50,13 +50,22 @@ These examples express intent. Codex uses the Skill to resolve the project and i
 2. **Find it in the next chat.** In another chat registered to the same project, ask, “Find the test-log policy and open the source document.” Codex confirms the project, reads its required policies, and retrieves the decision and its source. The active test task and its next action stay in the original chat's DEV-STATE.
 3. **Review when it matters.** Check for useful new decisions or findings at a milestone. With a separately configured reminder, the agent can also review every ten user messages. Save a new fact or correction when there is one. A review without new information needs no new entry.
 
+### What changed in v1.2
+
+- Existing schema 3 stores and new schema 4 stores use the same API.
+- Requests pin the original store ID, and retries cannot silently write into a different restored store.
+- Backup/export/import checks logical integrity as well as hashes; restore creates an unbound store before an explicit binding change.
+- Large or heavily escaped text is paged within response limits. R1 fixes first binding after restore into an unregistered data home.
+
+The released ZIP passed 116 of 117 regression tests; one was skipped because Windows denied file-symlink creation. The regression uses isolated stores and synthetic Codex app results. Confirm actual Skill selection, project membership and reload behavior on your target Codex client.
+
 ### Storage, upgrades, and license
 
 The store and project registration stay on your system. You can choose an accessible local or synchronized folder. The published checks cover isolated local operation. Concurrent writes to the same synchronized store from several PCs are outside that validation.
 
-v1.1.0 uses the shared v1.1 r2 runtime. Older releases use a different layout. Keep the previous store as a reference or migrate it in a separate, verified step. The ZIP contains the runtime, Skill, examples, and isolated tests. It starts without personal memory data.
+v1.2.0 uses shared runtime v1.2 R1 (API 1). Existing v1.1 schema 3 stores remain supported without conversion. New stores use schema 4. Back up existing data and verify the project binding before switching the runtime. Older Markdown-bundle releases require a separate migration. Restore uses a new store and an explicit binding check. The ZIP contains the runtime, Skill, examples, and isolated tests; it contains no personal memory data. The repository retains the older package directories for reference. The current installation package is `portable-v1.2/`.
 
-[Annotated setup and checks](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/portable-v1.1/README.md) · [MIT license](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/LICENSE)
+[Annotated setup and checks](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/portable-v1.2/README.md) · [MIT license](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/LICENSE)
 
 ## 日本語
 
@@ -66,17 +75,17 @@ Codexの補助記憶は、次に同じプロジェクトで作業するときに
 
 ### ダウンロードと導入
 
-[v1.1.0のリリース](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/releases/tag/v1.1.0)から **codex-auxiliary-memory-v1.1.0.zip** と **SHA256SUMS.txt** を取得します。導入にはリリース添付のZIPを使います。SHA-256を照合して新しいフォルダーへ展開し、そのフォルダーで配布ファイルの整合性を確認します。
+[v1.2.0のリリース](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/releases/tag/v1.2.0)から **codex-auxiliary-memory-v1.2.0.zip** と **SHA256SUMS.txt** を取得します。導入にはリリース添付のZIPを使います。SHA-256を照合して新しいフォルダーへ展開し、そのフォルダーで配布ファイルの整合性を確認します。
 
 ```text
 python -B -X utf8 build_release.py --verify
 ```
 
-Python 3.11以上で動作し、pipで追加のライブラリを入れる必要はありません。対象を照合するため、Codexから現在のプロジェクトとチャットの情報を取得できる環境が必要です。
+必要なPythonのバージョンは3.11以上です（共通ランタイムR1の実測は3.12と3.14）。pipで追加ライブラリを入れる必要はありません。対象を照合するため、Codexから現在のプロジェクトとチャットの情報を取得できる環境が必要です。
 
 1. 同梱の`codex-shared-memory`スキルを導入します。共通ランタイムの`common/`を所定の場所に置き、そのパスをスキルの設定に指定します。
-2. 公式のプロジェクトID、実際の作業フォルダー、ランタイムの場所、記憶の保存先を登録します。既存の登録は保持します。 [導入ガイド](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/portable-v1.1/README.md#codex-integration)
-3. 対象プロジェクトのチャットで所属と記憶の状態を確かめ、必須の方針を読み込めることを確認します。 [操作リファレンス](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/portable-v1.1/skill/references/operations.md)
+2. 公式のプロジェクトID、実際の作業フォルダー、ランタイムの場所、記憶の保存先を登録します。既存の登録は保持します。 [導入ガイド](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/portable-v1.2/README.md#codex-integration)
+3. 対象プロジェクトのチャットで所属と記憶の状態を確かめ、必須の方針を読み込めることを確認します。 [操作リファレンス](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/portable-v1.2/skill/references/operations.md)
 
 > 配布ZIP内のREADMEを読んで、このプロジェクトに補助記憶を導入して。配布物を検証し、現在のプロジェクトを正式な情報で確認して。既存の記憶があれば保持し、状態の確認と、実際にこのチャットで必須の方針を読み込めたかを報告して。
 
@@ -106,10 +115,19 @@ Python 3.11以上で動作し、pipで追加のライブラリを入れる必要
 2. **次のチャットで探す。** 同じ登録済みプロジェクトの別チャットで「テストログの保存ルールを探して、元の文書を確認して」と依頼します。Codexは所属と必須方針を確認し、該当する記録と参照先を読みます。進行中のテストと次の作業は、元のチャットのDEV-STATEに残ります。
 3. **区切りで記録漏れを確認する。** 工程の区切りで、新しく残す判断や知見があるか確認します。通知を別途設定した環境では、ユーザー発言10回ごとの点検もできます。新しい情報や訂正がある場合に記録し、追加がなければ点検だけで終えます。
 
+### v1.2の主な変更点
+
+- 既存のschema 3と新規schema 4を同じAPIで扱います。
+- 要求ごとに元のストアIDを固定し、復元でストアが切り替わった場合に誤って再送しないようにします。
+- バックアップ・エクスポート・復元時にハッシュと内容の整合性も確認します。復元先を明示的に登録して切り替えます。
+- 長い本文や特殊文字を含む本文を返却量に合わせて分割します。R1では未登録の保存先への復元後の初回登録を修正しました。
+
+配布ZIPの回帰試験は117件中116件成功し、1件はWindowsのシンボリックリンク作成権限不足でスキップしました。試験には隔離ストアと合成したCodexアプリ情報を使っています。実際の利用先ではスキルの選択、プロジェクト所属、再読動作を確認してください。
+
 ### 保存先・旧版からの移行・ライセンス
 
 保存先は、実際に読み書きできるローカルフォルダーや同期フォルダーから選べます。複数PCが同期先の同じ記憶を同時に更新する運用は未検証です。
 
-v1.1.0は共通ランタイムv1.1 r2を使います。旧版とは保存形式が異なるので、旧データを保持し、必要な場合は別の工程で移行と確認を行います。配布物にはランタイム、スキル、設定例、隔離テストが入り、記憶は空の状態から始まります。
+v1.2.0は共通ランタイムv1.2 R1（API 1）を使います。v1.1のschema 3は変換せず引き続き利用でき、新規ストアはschema 4になります。更新前に保存先とプロジェクトの登録を確認し、バックアップを取ります。さらに古いMarkdown方式の記憶は別工程で移行します。復元では新しいストアを作り、明示的に登録先を確認して切り替えます。配布物にはランタイム、スキル、設定例、隔離テストが入り、個人の記憶データは含みません。リポジトリ内の旧版フォルダーは参照用です。現行の導入用パッケージは `portable-v1.2/` です。
 
-[導入と検証の手順](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/portable-v1.1/README.md) · [MITライセンス](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.1.0/LICENSE)
+[導入と検証の手順](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/portable-v1.2/README.md) · [MITライセンス](https://github.com/OTONOTAMA/Codex-Auxiliary-Memory/blob/v1.2.0/LICENSE)

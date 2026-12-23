@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.2.0
+
+- Shared runtime v1.2 R1, API 1; schema 3 remains supported and new stores use schema 4.
+- Pin store identity for jobs and retries; validate staged restores, binding CAS, snapshots and export bundles. Preserve data and revisions.
+- Fix first binding into an unregistered data home using explicit CLI `--expected-old-store-id null`.
+- Include portable regression fixtures and update the bilingual README and Codex Skill guidance.
+
+## v1.1.0
+
+- Shared Python/SQLite runtime v1.1 r2 and Codex project Skill.
+
 ## v0.2.1
 
 - Clarify PROJECT-shared memory versus chat-owned progress in English/Japanese README and agent setup/runtime guidance.
@@ -16,4 +27,4 @@
 - Bilingual English/Japanese README and conservative removal instructions.
 - No inherited user memory, host configuration or hook trust.
 
-Adapter protocol remains version 0.2; distribution version is 0.2.0.
+The v0.2 legacy package used adapter protocol 0.2.
